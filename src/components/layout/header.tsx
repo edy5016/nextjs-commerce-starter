@@ -41,6 +41,9 @@ export function Header() {
 
         {/* 액션 버튼 */}
         <div className="flex items-center gap-1">
+          <Button variant="ghost" size="sm" asChild className="hidden md:inline-flex">
+            <Link href="/login">로그인</Link>
+          </Button>
           <CartSheet />
 
           {/* 모바일 메뉴 */}
@@ -67,6 +70,15 @@ export function Header() {
                     </Link>
                   </SheetClose>
                 ))}
+                <SheetClose asChild>
+                  <Link
+                    href="/login"
+                    className="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+                    onClick={() => setOpen(false)}
+                  >
+                    로그인
+                  </Link>
+                </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>
