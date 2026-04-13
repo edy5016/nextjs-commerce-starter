@@ -8,11 +8,48 @@
       "Bash(npm run:*)",
       "mcp__ide__getDiagnostics",
       "mcp__playwright",
-      "mcp__sequential-thinking"
+      "mcp__sequential-thinking",
+      "Bash(git pull:*)",
+      "Bash(git stash:*)",
+      "Bash(git add:*)",
+      "Bash(powershell -Command \"echo test\")",
+      "Bash(npm list:*)",
+      "Read(//c/Users/lee/.local/bin/**)",
+      "WebFetch(domain:docs.anthropic.com)",
+      "Bash(chmod +x:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(git push:*)",
+      "Bash(git reset:*)"
     ]
   },
+  "enableAllProjectMcpServers": true,
   "enabledMcpjsonServers": [
     "playwright"
   ],
-  "enableAllProjectMcpServers": true
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/slack-notify.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/slack-notify.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
 }
